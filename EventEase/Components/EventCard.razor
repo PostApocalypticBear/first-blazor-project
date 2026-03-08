@@ -1,0 +1,13 @@
+@using EventEase.Models
+
+<div class="event-card">
+    <h3>@Event.Name</h3>
+    <p>Date: @Event.Date.ToShortDateString()</p>
+    <p>Location: @Event.Location</p>
+    <a href="/eventdetails/@Event.Id">View Details</a>
+</div>
+
+@code {
+    [Parameter]
+    public Event Event { get; set; } = new Event();
+}

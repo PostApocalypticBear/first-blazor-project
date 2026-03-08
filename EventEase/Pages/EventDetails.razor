@@ -1,0 +1,27 @@
+@page "/eventdetails/{id:int}"
+@using EventEase.Models
+@inject EventEase.Services.EventService EventService
+
+<h2>Event Details</h2>
+
+@if (eventDetails != null)
+{
+    <h3>@eventDetails.Name</h3>
+    <p>Date: @eventDetails.Date.ToShortDateString()</p>
+    <p>Location: @eventDetails.Location</p>
+    <a href="/register">Register</a>
+}
+else
+{
+    <p>Event not found.</p>
+}
+
+@code {
+    [Parameter] public int id { get; set; }
+    private Event? eventDetails;
+
+    protected override void OnInitialized()
+    {
+        eventDetails = EventService.GetEventById(id);
+    }
+}

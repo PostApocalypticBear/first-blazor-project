@@ -1,0 +1,26 @@
+@page "/"
+@using EventEase.Models
+@inject EventEase.Services.EventService EventService
+
+<h2>Upcoming Events</h2>
+
+@if (events.Count == 0)
+{
+    <p>No events available.</p>
+}
+else
+{
+    @foreach (var ev in events)
+    {
+        <EventCard Event="ev" />
+    }
+}
+
+@code {
+    private List<Event> events = new();
+
+    protected override void OnInitialized()
+    {
+        events = EventService.GetEvents();
+    }
+}
